@@ -1,0 +1,14 @@
+# Render blueprint: one Node service that serves both the pages and the sockets.
+services:
+  - type: web
+    name: same-pinch
+    runtime: node
+    region: singapore
+    plan: free # sleeps when idle, use "starter" while people are testing it
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1 # games live in memory, so everyone must reach the same process
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0 # the version it was tested on

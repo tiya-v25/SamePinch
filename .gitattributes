@@ -1,0 +1,5 @@
+# Windows would otherwise add line endings to the word lists
+* text=auto eol=lf
+*.bin binary
+*.png binary
+*.gif binary
